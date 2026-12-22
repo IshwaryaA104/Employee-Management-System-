@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamDesk | Employee Management System</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="assets/images/logo.svg" alt=""><div><strong>TeamDesk</strong><small>Employee management</small></div></div>
+    <nav id="nav">
+      <button data-page="dashboard"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Dashboard</button>
+      <button data-page="employees"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 20c0-5 4-6 8-6s8 1 8 6zM19 20c0-2-.5-4-2-5.500 4 0 6 1.500 6 5.500z"/></svg>Employees</button>
+      <button data-page="departments"><svg viewBox="0 0 24 24"><path d="M9 3h6v5h-2v3h6v5h2v5h-6v-5h2v-3H7v3h2v5H3v-5h2v-5h6V8H9z"/></svg>Departments</button>
+      <button data-page="attendance"><svg viewBox="0 0 24 24"><path d="M6 2h2v2h8V2h2v2h3v18H3V4h3zM5 9v11h14V9zm5 9l-3.500-3.500 1.400-1.400L10 15.200l5-5 1.400 1.400z"/></svg>Attendance</button>
+      <button data-page="salary"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm10 3a4 4 0 100 8 4 4 0 000-8z" fill-rule="evenodd"/></svg>Salary</button>
+    </nav>
+    <button class="reset" data-action="reset">Restore sample data</button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">&#9776;</button>
+      <div><h1 id="pageTitle">Dashboard</h1><p id="todayText"></p></div>
+      <button class="btn primary" data-action="add-employee">Add employee</button>
+    </header>
+
+    <section class="page" id="dashboard">
+      <div class="stats" id="stats"></div>
+      <div class="split">
+        <div class="panel"><h2>Employees by department</h2><div id="deptBars"></div></div>
+        <div class="panel"><h2>Today's attendance</h2><div id="todaySummary"></div></div>
+      </div>
+      <div class="panel"><h2>Recently joined</h2><div class="people" id="recent"></div></div>
+    </section>
+
+    <section class="page" id="employees">
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search name, ID, email or designation" aria-label="Search employees">
+        <select id="deptFilter" aria-label="Filter by department"></select>
+      </div>
+      <div class="panel" id="employeeTable"></div>
+    </section>
+
+    <section class="page" id="departments">
+      <div class="toolbar"><button class="btn primary" data-action="add-department">Add department</button></div>
+      <div class="cards" id="deptCards"></div>
+    </section>
+
+    <section class="page" id="attendance">
+      <div class="panel">
+        <div class="panel-head"><h2>Mark attendance</h2>
+          <label class="inline">Date <input type="date" id="attDate"></label>
+          <button class="btn" data-action="all-present">Mark all present</button></div>
+        <div id="markTable"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Attendance records</h2>
+          <label class="inline">Month <input type="month" id="recMonth"></label>
+          <select id="recEmployee" aria-label="Filter records by employee"></select></div>
+        <div id="records" class="scroll"></div>
+      </div>
+    </section>
+
+    <section class="page" id="salary">
+      <div class="toolbar"><label class="inline">Salary month <input type="month" id="salMonth"></label></div>
+      <div class="stats three" id="salaryStats"></div>
+      <div class="panel" id="salaryTable"></div>
+      <p class="hint">Working days are Monday to Saturday. Each absent day deducts one day's pay. Unmarked days are not deducted.</p>
+    </section>
+  </main>
+
+  <dialog id="modal"><div id="modalBody"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
